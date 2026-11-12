@@ -1,0 +1,23 @@
+<!doctype html>
+<h1>Declarative web push testing</h1>
+<button id="subscribe">Subscribe</button>
+<button id="reqpermission">Request permission</button>
+<p id="status"></p>
+<script>
+'use strict';
+const subscribeButton = document.getElementById('subscribe');
+const status = document.getElementById('status');
+
+reqpermission.onclick = async () => {
+  status.textContent = 'permission: ' + await Notification.requestPermission();
+};
+subscribeButton.onclick = async () => {
+  const subscription = await pushManager.subscribe({
+    userVisibleOnly: true,
+    applicationServerKey: 'BO9aDGZjUYMRhlg2U-pO12TPypTZ9tmDYu8Oi6bYd6NU3d-snGPhbKkrfsHxGFH4Hp32TSjKngae7vFn_X0K-1A',
+  });
+  const json = JSON.stringify(subscription.toJSON());
+  status.textContent = json;
+}
+
+</script>
