@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset=utf-8>
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>customizable select</title>
+<select id="s" autofocus>
+<button>
+  <selectedcontent></selectedcontent>
+</button>
+<div id=options>
+  <option>foo</option>
+</div>
+</select>
+<script>
+for(let i = 0;i<500;i++){
+  options.append(document.createElement('option'));
+  options.lastChild.append(i);
+  options.lastChild.id = 'opt'+i;
+}
+</script>
+<style>
+option:focus-visible { background: red; }
+select, ::picker(select) { appearance: base-select;}
+#options { overflow: scroll; height: 500px; }
+option { font-size: 43px; }
+</style>
+
